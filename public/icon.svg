@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-57 -57 114 114">
-  <g fill="none" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="miter">
-    <path d="M10 -40 L0 -50 L-50 0 L-18 32 L13 1 L4 -8" stroke="#1898CD"/>
-    <path d="M-10 40 L0 50 L50 0 L18 -32 L-13 -1 L-4 8" stroke="#6CBF45"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 114" width="114" height="114">
+  <!-- Deepwater ground, as the brand board sets the app icon. A transparent
+       mark would composite onto whatever the browser tab is, and the bright
+       pair only reaches 2.5:1 and 1.9:1 on white. -->
+  <rect width="114" height="114" rx="24" fill="#0A1F33"/>
+  <g transform="translate(57 57)" fill="none" stroke-width="9.2"
+     stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M10 -40 L0 -50 L-50 0 L-18 32 L13 1 L4 -8" stroke="#2BB0EA"/>
+    <path d="M-10 40 L0 50 L50 0 L18 -32 L-13 -1 L-4 8" stroke="#7FD35A"/>
   </g>
 </svg>
