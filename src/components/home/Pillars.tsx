@@ -25,13 +25,13 @@ export function Pillars() {
 
   return (
     <section data-ground="raised"
-      className="py-28 lg:py-36"
+      className="py-[var(--section-y)]"
       aria-labelledby="how-we-help">
-      <div className="mx-auto max-w-[76rem] px-6 lg:px-8">
+      <div className="px-[var(--gut)]">
         <div ref={ref} className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+4rem)] lg:h-fit">
-            <p className="label text-muted">How we help</p>
-            <h2 id="how-we-help" className="mt-3 text-h2 text-surf sm:text-h1">
+            <p className="tag label text-kelp">How we help</p>
+            <h2 id="how-we-help" className="mt-8 text-h1 text-surf">
               Guide. Innovate. Thrive.
             </h2>
             <span className="rule-green mt-5" aria-hidden="true" />
@@ -74,8 +74,8 @@ export function Pillars() {
                   className="absolute -left-[7px] top-1.5 hidden h-4 w-4 rounded-full border-[3px] border-line bg-void sm:block"
                 />
                 <p className="label text-muted">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className={`mt-3 text-h2 ${TONE[pillar.tone]}`}>{pillar.title}</h3>
-                <p className="mt-5 max-w-xl text-[1.125rem] leading-[1.6] text-surf">
+                <h3 className={`mt-5 text-h2 ${TONE[pillar.tone]}`}>{pillar.title}</h3>
+                <p className="mt-6 max-w-[46ch] text-body text-muted">
                   {pillar.body}
                 </p>
               </motion.li>

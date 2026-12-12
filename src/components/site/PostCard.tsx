@@ -14,7 +14,7 @@ export function PostCard({ post, tone = "light" }: { post: Post; tone?: "light" 
             : "border-line bg-deep hover:border-kelp/60 hover:shadow-[0_24px_48px_-32px_rgba(16,50,74,.35)]"
         }`}
       >
-        <div className={`aspect-[16/9] w-full overflow-hidden ${dark ? "bg-deep/5" : "bg-raised"}`}>
+        <div className={`mt-6 aspect-[16/9] w-full overflow-hidden ${dark ? "bg-raised" : "bg-white"}`}>
           {post.cover_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -29,7 +29,7 @@ export function PostCard({ post, tone = "light" }: { post: Post; tone?: "light" 
           )}
         </div>
 
-        <div className="flex flex-1 flex-col p-7">
+        <div className="flex flex-1 flex-col pt-6">
           <p className={`label ${dark ? "text-muted/70" : "text-muted"}`}>
             {formatPostDate(post.published_at ?? post.created_at)}
             <span className="mx-2" aria-hidden="true">

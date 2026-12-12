@@ -48,7 +48,7 @@ export default function ServicesPage() {
             aria-labelledby={`${service.slug}-title`}
             className={`border-b border-line ${i % 2 === 1 ? "bg-raised" : "bg-deep"}`}
           >
-            <div className="mx-auto max-w-[76rem] px-6 py-20 lg:px-8 lg:py-28">
+            <div className="px-[var(--gut)] py-[var(--section-y)]">
               <div
                 className={`grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 ${
                   i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
@@ -75,21 +75,15 @@ export default function ServicesPage() {
 
                 <Reveal from={i % 2 === 1 ? "left" : "right"} delay={0.1}>
                   <p className="label text-muted">What that looks like</p>
-                  <Stagger as="ul" className="mt-7 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+                  <Stagger as="ul" className="mt-7 grid gap-x-8 sm:grid-cols-2">
                     {service.points.map((point) => (
-                      <StaggerItem
-                        key={point}
-                        as="li"
-                        className={i % 2 === 1 ? "bg-raised" : "bg-deep"}
-                      >
-                        <div className="flex h-full gap-3 p-6">
+                      <StaggerItem key={point} as="li">
+                        <div className="flex h-full gap-3 border-t border-line py-4">
                           <span
                             aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-kelp"
+                            className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-kelp"
                           />
-                          <span className="text-[0.9375rem] leading-[1.55] text-surf">
-                            {point}
-                          </span>
+                          <span className="text-body text-muted">{point}</span>
                         </div>
                       </StaggerItem>
                     ))}

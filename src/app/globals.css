@@ -30,33 +30,50 @@
   /* One typeface does everything. Arial is the fallback. */
   --font-sans: var(--font-outfit), Arial, Helvetica, sans-serif;
 
-  /* Type scale · web */
-  --text-display: 3.5rem;
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.03em;
-  --text-display--font-weight: 600;
+  /* Type scale · web
 
-  --text-h1: 2.5rem;
-  --text-h1--line-height: 1.1;
-  --text-h1--letter-spacing: -0.02em;
-  --text-h1--font-weight: 600;
+     Rebuilt for the cinematic direction: a 25:1 range from label to display,
+     and weight 300 at the top end. Light type at great size reads as elegance;
+     the same words at 600 read as a brochure. Body stays 400 — Outfit Light at
+     16px on Deepwater is thin enough to cost the reader. */
+  --text-display: clamp(2.75rem, min(10vw, 12.5vh), 8.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 300;
 
-  --text-h2: 1.75rem;
-  --text-h2--line-height: 1.2;
-  --text-h2--letter-spacing: -0.01em;
-  --text-h2--font-weight: 600;
+  --text-h1: clamp(2rem, 5vw, 4rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h1--font-weight: 300;
 
-  --text-h3: 1.25rem;
-  --text-h3--line-height: 1.3;
-  --text-h3--font-weight: 500;
+  --text-h2: clamp(1.75rem, 4.2vw, 3.25rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h2--font-weight: 300;
 
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.6;
+  --text-h3: clamp(1.0625rem, 1.5vw, 1.375rem);
+  --text-h3--line-height: 1.35;
+  --text-h3--font-weight: 400;
 
-  --text-label: 0.75rem;
-  --text-label--line-height: 1.2;
-  --text-label--letter-spacing: 0.14em;
-  --text-label--font-weight: 500;
+  /* The oversized panel heading used on the service rail. */
+  --text-panel: clamp(1.875rem, 3.8vw, 3.5rem);
+  --text-panel--line-height: 0.95;
+  --text-panel--letter-spacing: -0.04em;
+  --text-panel--font-weight: 300;
+
+  /* Figures: stats and years. */
+  --text-figure: clamp(2.75rem, 6vw, 5.375rem);
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.04em;
+  --text-figure--font-weight: 300;
+
+  --text-body: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  --text-body--line-height: 1.65;
+
+  --text-label: clamp(0.625rem, 0.72vw, 0.72rem);
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.24em;
+  --text-label--font-weight: 600;
 
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -64,6 +81,9 @@
 @layer base {
   :root {
     --header-h: 5.5rem;
+    /* Viewport-relative, so the rhythm holds on a laptop and a 27in alike. */
+    --gut: clamp(1.25rem, 5vw, 5rem);
+    --section-y: clamp(5.5rem, 15vh, 11rem);
     color-scheme: dark;
   }
 
@@ -128,10 +148,31 @@
 
   .label {
     font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.14em;
+    font-weight: 600;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    line-height: 1.2;
+    line-height: 1.4;
+  }
+
+  /* Label with the hairline lead-in, the way the section tags are set. */
+  .tag {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .tag::before {
+    content: "";
+    display: block;
+    width: clamp(1.75rem, 5vw, 4.5rem);
+    height: 1px;
+    background: var(--color-kelp);
+    flex: none;
+  }
+
+  /* Figures read as data, so the digits must not jitter as they count. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 
   /* ---------------------------------------------------------- atmosphere */

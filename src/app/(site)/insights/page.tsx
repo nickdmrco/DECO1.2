@@ -30,8 +30,8 @@ export default async function InsightsPage() {
         }
       />
 
-      <section data-ground="deep" className="py-20 lg:py-28">
-        <div className="mx-auto max-w-[76rem] px-6 lg:px-8">
+      <section data-ground="deep" className="py-[var(--section-y)]">
+        <div className="px-[var(--gut)]">
           {posts.length === 0 ? (
             <div className="rounded-2xl border border-line bg-raised px-8 py-20 text-center">
               <span className="split-bar mx-auto block h-1 w-16 rounded-full" aria-hidden="true" />

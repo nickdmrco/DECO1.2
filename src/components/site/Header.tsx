@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LogoHorizontal } from "@/components/brand/Logo";
 import { ArrowRight, ButtonLink } from "@/components/site/Button";
 import { nav } from "@/lib/site";
@@ -13,10 +13,19 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function Header() {
   const pathname = usePathname();
   const [condensed, setCondensed] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollY, "change", (y) => setCondensed(y > 24));
+  /* Condense past the fold, and get out of the way entirely on the way down —
+     the page is the thing worth looking at. Coming back up brings it back. */
+  const lastY = useRef(0);
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setCondensed(y > 24);
+    const goingDown = y > lastY.current;
+    setHidden(goingDown && y > 320 && !open);
+    lastY.current = y;
+  });
 
   // Lock the page behind the mobile panel while it's open.
   useEffect(() => {
@@ -30,14 +39,17 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter,transform] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
         condensed || open
           ? "bg-deep/90 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md"
           : "bg-transparent"
       }`}
-      style={{ ["--header-h" as string]: "5.5rem" }}
+      style={{
+        ["--header-h" as string]: "5.5rem",
+        transform: hidden ? "translateY(-100%)" : "translateY(0)",
+      }}
     >
-      <div className="mx-auto flex max-w-[76rem] items-center justify-between px-6 lg:px-8">
+      <div className="flex items-center justify-between px-[var(--gut)]">
         <motion.div
           className="flex items-center py-5"
           animate={{ scale: condensed ? 0.88 : 1 }}
@@ -116,7 +128,7 @@ export function Header() {
             transition={{ duration: 0.4, ease: EASE }}
             className="overflow-hidden border-t border-line bg-deep md:hidden"
           >
-            <nav aria-label="Mobile" className="mx-auto max-w-[76rem] px-6 py-6">
+            <nav aria-label="Mobile" className="px-[var(--gut)] py-6">
               <ul className="flex flex-col">
                 {nav.map((item, i) => (
                   <motion.li

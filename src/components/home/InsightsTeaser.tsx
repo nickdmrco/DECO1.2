@@ -9,8 +9,8 @@ export function InsightsTeaser({ posts }: { posts: Post[] }) {
 
   return (
     <section data-ground="raised"
-      className="py-28 lg:py-36">
-      <div className="mx-auto max-w-[76rem] px-6 lg:px-8">
+      className="py-[var(--section-y)]">
+      <div className="px-[var(--gut)]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
             label="Insights"

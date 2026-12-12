@@ -8,7 +8,7 @@ export function Footer() {
 
   return (
     <footer className="bg-void text-surf">
-      <div className="mx-auto max-w-[76rem] px-6 py-20 lg:px-8">
+      <div className="px-[var(--gut)] py-[clamp(3.5rem,9vh,6rem)]">
         <div className="grid gap-14 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <LogoHorizontal size={28} tone="default" />

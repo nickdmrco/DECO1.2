@@ -63,23 +63,22 @@ export function Hero() {
       </motion.div>
 
       <motion.div
-        className="relative mx-auto w-full max-w-[76rem] px-6 py-24 lg:px-8"
+        className="relative w-full px-[var(--gut)] py-24"
         style={reduced ? undefined : { y: copyY, opacity: copyOpacity }}
       >
-        <div className="max-w-3xl">
+        <div className="max-w-[min(100%,60rem)]">
           <motion.p
-            className="label flex items-center gap-3 text-muted"
+            className="tag label text-muted"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
           >
-            <span className="inline-block h-px w-8 bg-kelp" aria-hidden="true" />
             Est. {site.founded} · {site.location}
           </motion.p>
 
-          <h1 className="mt-7 text-[clamp(2.75rem,8vw,4.5rem)] font-semibold leading-[1] tracking-[-0.03em]">
+          <h1 className="mt-9 text-display">
             <span className="sr-only">{site.tagline}</span>
-            <span aria-hidden="true" className="flex flex-wrap gap-x-[0.28em] gap-y-1">
+            <span aria-hidden="true" className="flex flex-wrap gap-x-[0.26em]">
               {TAGLINE.map((part, i) => (
                 <span key={part.word} className="inline-block overflow-hidden pb-[0.08em]">
                   <motion.span
@@ -96,7 +95,7 @@ export function Hero() {
           </h1>
 
           <motion.p
-            className="mt-8 max-w-2xl text-[clamp(1.125rem,2.4vw,1.5rem)] leading-[1.4] font-medium text-surf"
+            className="mt-10 max-w-[34ch] text-[clamp(1.0625rem,2.3vw,2.125rem)] font-light leading-[1.22] tracking-[-0.015em] text-surf"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.72, ease: EASE }}
@@ -105,7 +104,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            className="mt-10 flex flex-wrap items-center gap-4"
+            className="mt-12 flex flex-wrap items-center gap-4"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.86, ease: EASE }}

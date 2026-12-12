@@ -25,8 +25,8 @@ export default function AboutPage() {
       />
 
       {/* The firm ------------------------------------------------------- */}
-      <section data-ground="deep" className="py-24 lg:py-32">
-        <div className="mx-auto max-w-[76rem] px-6 lg:px-8">
+      <section data-ground="deep" className="py-[var(--section-y)]">
+        <div className="px-[var(--gut)]">
           <div className="grid gap-16 lg:grid-cols-[1fr_1fr] lg:gap-24">
             <div>
               <SectionHeading label="Who we help" title="Across the whole value chain" />
@@ -82,8 +82,8 @@ export default function AboutPage() {
       </section>
 
       {/* George ---------------------------------------------------------- */}
-      <section data-ground="raised" id="george" className="py-24 lg:py-32">
-        <div className="mx-auto max-w-[76rem] px-6 lg:px-8">
+      <section data-ground="raised" id="george" className="py-[var(--section-y)]">
+        <div className="px-[var(--gut)]">
           <div className="grid gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
             {/* Sticky, not parallaxed: Parallax wraps its child in a transformed
                 element, which becomes the containing block for position:sticky
@@ -157,25 +157,24 @@ export default function AboutPage() {
       ) : null}
 
       {/* Awards ---------------------------------------------------------- */}
-      <section data-ground="void" className="relative overflow-hidden py-24 lg:py-32">
+      <section data-ground="void" className="relative overflow-hidden py-[var(--section-y)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-40 bottom-0 hidden w-[32rem] opacity-[0.06] lg:block"
         >
           <Mark tone="white" />
         </div>
-        <div className="relative mx-auto max-w-[76rem] px-6 lg:px-8">
+        <div className="relative px-[var(--gut)]">
           <SectionHeading
             label="Awards & milestones"
             title="Recognized by the industry he helped build"
             tone="dark"
           />
-          <Stagger className="mt-16 grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="mt-[clamp(3rem,7vh,5rem)] grid gap-x-[clamp(1.75rem,4vw,3.5rem)] gap-y-[clamp(2rem,4vh,3rem)] sm:grid-cols-2 lg:grid-cols-3">
             {awards.map((award) => (
               <StaggerItem key={award}>
-                <div className="h-full bg-void p-8">
-                  <span className="block h-[3px] w-10 bg-kelp" aria-hidden="true" />
-                  <p className="mt-6 text-h3 text-surf">{award}</p>
+                <div className="h-full border-t border-line pt-6">
+                  <p className="text-h3 text-surf">{award}</p>
                 </div>
               </StaggerItem>
             ))}

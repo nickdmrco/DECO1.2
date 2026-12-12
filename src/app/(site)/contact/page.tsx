@@ -22,8 +22,8 @@ export default function ContactPage() {
         lede={<p>{contactIntro}</p>}
       />
 
-      <section data-ground="deep" className="py-20 lg:py-28">
-        <div className="mx-auto max-w-[76rem] px-6 lg:px-8">
+      <section data-ground="deep" className="py-[var(--section-y)]">
+        <div className="px-[var(--gut)]">
           <div className="grid gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
             <Reveal>
               <ContactForm />
@@ -88,7 +88,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section data-ground="raised" className="border-t border-line py-20 lg:py-28">
+      <section data-ground="raised" className="border-t border-line py-[var(--section-y)]">
         <div className="mx-auto max-w-[46rem] px-6">
           <SectionHeading label="Questions" title="Before you write" align="center" />
           <Faq />

@@ -15,17 +15,17 @@ export function Challenges() {
 
   return (
     <section data-ground="deep"
-      className="relative overflow-hidden py-28 lg:py-36">
-      <div className="mx-auto max-w-[76rem] px-6 lg:px-8">
+      className="relative overflow-hidden py-[var(--section-y)]">
+      <div className="px-[var(--gut)]">
         <div className="grid items-center gap-16 lg:grid-cols-[1fr_0.8fr]">
           <div>
             <Reveal>
-              <p className="label text-muted">What we solve</p>
+              <p className="tag label text-kelp">What we solve</p>
             </Reveal>
             <GreenRule className="mt-5" delay={0.08} />
 
             <motion.h2
-              className="mt-8 text-[clamp(1.75rem,4vw,2.75rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-surf"
+              className="mt-9 text-h1 text-surf"
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, margin: "0px 0px -12% 0px" }}
@@ -49,7 +49,7 @@ export function Challenges() {
             </motion.h2>
 
             <Reveal delay={0.55}>
-              <p className="mt-9 max-w-xl border-l-2 border-kelp pl-5 text-[1.25rem] font-medium leading-[1.45] text-surf">
+              <p className="mt-11 max-w-[46ch] border-l border-kelp pl-6 text-[clamp(1.0625rem,1.9vw,1.5rem)] font-light leading-[1.4] text-surf">
                 We address them by combining strategic planning with tactical execution.
               </p>
             </Reveal>

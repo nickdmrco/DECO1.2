@@ -24,11 +24,17 @@ export function SectionHeading({
     >
       {label ? (
         <Reveal>
-          <p className={`label ${dark ? "text-kelp" : "text-muted"}`}>{label}</p>
+          <p
+            className={`label ${align === "left" ? "tag" : "justify-center"} ${
+              dark ? "text-kelp" : "text-blue-deep"
+            }`}
+          >
+            {label}
+          </p>
         </Reveal>
       ) : null}
       <Reveal delay={0.06}>
-        <h2 className={`mt-3 text-h2 sm:text-h1 ${dark ? "text-surf" : "text-surf"}`}>{title}</h2>
+        <h2 className={`mt-7 text-h1 ${dark ? "text-surf" : "text-deep"}`}>{title}</h2>
       </Reveal>
       <GreenRule className={`mt-5 ${align === "center" ? "mx-auto" : ""}`} delay={0.12} />
       {intro ? (

@@ -13,9 +13,9 @@ export function CtaBand() {
       >
         <Mark tone="white" />
       </div>
-      <div className="relative mx-auto max-w-[76rem] px-6 py-24 text-center lg:px-8 lg:py-32">
+      <div className="relative px-[var(--gut)] py-[var(--section-y)] text-center">
         <Reveal>
-          <h2 className="mx-auto max-w-2xl text-h2 text-surf sm:text-h1">
+          <h2 className="mx-auto max-w-[16ch] text-h1 text-surf">
             Request your consultation
           </h2>
         </Reveal>

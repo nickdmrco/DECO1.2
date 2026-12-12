@@ -4,7 +4,7 @@ import { ArrowRight, ButtonLink } from "@/components/site/Button";
 export default function NotFound() {
   return (
     <section data-ground="raised" className="flex min-h-[70vh] items-center pt-[var(--header-h)]">
-      <div className="mx-auto max-w-[76rem] px-6 py-24 text-center lg:px-8">
+      <div className="px-[var(--gut)] py-[var(--section-y)] text-center">
         <Mark className="mx-auto w-20" animate="draw" />
         <p className="label mt-10 text-muted">404</p>
         <h1 className="mt-4 text-h2 text-surf sm:text-h1">This page isn&rsquo;t here.</h1>

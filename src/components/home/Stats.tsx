@@ -5,36 +5,33 @@ import { audienceValue, differentiators } from "@/lib/site";
 export function Stats() {
   return (
     <section data-ground="void"
-      className="relative overflow-hidden py-24"
+      className="relative overflow-hidden py-[var(--section-y)]"
       aria-labelledby="who-we-serve">
-      <div className="mx-auto max-w-[76rem] px-6 lg:px-8">
+      <div className="px-[var(--gut)]">
         <dl className="grid gap-12 border-b border-line pb-16 sm:grid-cols-3">
-          <Reveal>
-            <dt className="text-[clamp(2.5rem,6vw,3.5rem)] font-semibold leading-none tracking-[-0.03em] text-surf">
+          <Reveal className="border-l border-line pl-[clamp(1rem,1.6vw,1.375rem)]">
+            <dt className="text-figure tabular text-blue">
               <Counter to={40} suffix="+" />
             </dt>
-            <span className="mt-4 block h-[3px] w-10 bg-kelp" aria-hidden="true" />
-            <dd className="mt-4 text-[0.9375rem] text-muted">
+            <dd className="mt-4 text-body text-muted">
               Years focused only on security and life safety
             </dd>
           </Reveal>
-          <Reveal delay={0.08}>
+          <Reveal delay={0.08} className="border-l border-line pl-[clamp(1rem,1.6vw,1.375rem)]">
             {/* Years are stated, not counted: a count-up spends a second
                 displaying a year that isn't true. */}
-            <dt className="text-[clamp(2.5rem,6vw,3.5rem)] font-semibold leading-none tracking-[-0.03em] text-surf">
+            <dt className="text-figure tabular text-blue">
               2011
             </dt>
-            <span className="mt-4 block h-[3px] w-10 bg-kelp" aria-hidden="true" />
-            <dd className="mt-4 text-[0.9375rem] text-muted">
+            <dd className="mt-4 text-body text-muted">
               The year DECO Ventures was founded
             </dd>
           </Reveal>
-          <Reveal delay={0.16}>
-            <dt className="text-[clamp(2.5rem,6vw,3.5rem)] font-semibold leading-none tracking-[-0.03em] text-surf">
+          <Reveal delay={0.16} className="border-l border-line pl-[clamp(1rem,1.6vw,1.375rem)]">
+            <dt className="text-figure tabular text-blue">
               1981
             </dt>
-            <span className="mt-4 block h-[3px] w-10 bg-kelp" aria-hidden="true" />
-            <dd className="mt-4 text-[0.9375rem] text-muted">
+            <dd className="mt-4 text-body text-muted">
               George founded Greater Alarm — the operating experience behind the advice
             </dd>
           </Reveal>

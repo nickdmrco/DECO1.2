@@ -8,8 +8,8 @@ import { awards, founder, photos } from "@/lib/site";
 export function FounderTeaser() {
   return (
     <section data-ground="deep"
-      className="py-28 lg:py-36">
-      <div className="mx-auto max-w-[76rem] px-6 lg:px-8">
+      className="py-[var(--section-y)]">
+      <div className="px-[var(--gut)]">
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <Parallax speed={0.06} className="order-2 lg:order-1">
             <div className="relative">
@@ -29,10 +29,10 @@ export function FounderTeaser() {
 
           <div className="order-1 lg:order-2">
             <Reveal>
-              <p className="label text-muted">{founder.role}</p>
+              <p className="tag label text-kelp">{founder.role}</p>
             </Reveal>
             <Reveal delay={0.06}>
-              <h2 className="mt-3 text-h2 text-surf sm:text-h1">{founder.name}</h2>
+              <h2 className="mt-8 text-h1 text-surf">{founder.name}</h2>
             </Reveal>
             <GreenRule className="mt-5" delay={0.12} />
             <Reveal delay={0.16}>
