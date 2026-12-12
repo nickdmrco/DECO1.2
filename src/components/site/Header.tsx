@@ -49,7 +49,15 @@ export function Header() {
         transform: hidden ? "translateY(-100%)" : "translateY(0)",
       }}
     >
-      <div className="flex items-center justify-between px-[var(--gut)]">
+      {/* Sits behind the bar, so the lockup never reads against the field. */}
+      <div
+        aria-hidden="true"
+        className={`header-scrim pointer-events-none absolute inset-x-0 top-0 h-[7.5rem] transition-opacity duration-500 ${
+          condensed || open ? "opacity-0" : "opacity-100"
+        }`}
+      />
+
+      <div className="relative flex items-center justify-between px-[var(--gut)]">
         <motion.div
           className="flex items-center py-5"
           animate={{ scale: condensed ? 0.88 : 1 }}
@@ -57,7 +65,7 @@ export function Header() {
           transition={{ duration: 0.45, ease: EASE }}
         >
           <Link href="/" aria-label="DECO Ventures — home" className="inline-flex">
-            <LogoHorizontal size={26} />
+            <LogoHorizontal size={30} />
           </Link>
         </motion.div>
 

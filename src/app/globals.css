@@ -24,6 +24,7 @@
   --color-blue: #2bb0ea; /* Current Blue — accent                */
   --color-blue-deep: #12658f; /* Current Blue for light surfaces */
   --color-kelp: #7fd35a; /* Kelp Green — accent                     */
+  --color-kelp-deep: #3f7f24; /* Kelp for light surfaces (4.3:1 on Surf) */
   --color-ink-muted: #456174; /* secondary text on Surf             */
   --color-line-light: #cfdce5; /* dividers on Surf                  */
 
@@ -202,6 +203,19 @@
     background: radial-gradient(
       closest-side,
       color-mix(in oklab, var(--color-kelp) 45%, transparent),
+      transparent 100%
+    );
+  }
+
+  /* The brand board is explicit: never set the logo on a busy background.
+     The header is transparent over the hero, and the hero is a moving field
+     of strokes, so this scrim gives the lockup an even ground to sit on
+     without turning the top of the page into a solid bar. */
+  .header-scrim {
+    background: linear-gradient(
+      to bottom,
+      var(--color-deep) 0%,
+      color-mix(in oklab, var(--color-deep) 82%, transparent) 45%,
       transparent 100%
     );
   }

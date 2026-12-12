@@ -60,6 +60,10 @@ export type LogoTone = "default" | "white" | "ink";
 /** The mark keeps its colors when reversed; only the wordmark turns white. */
 function markColors(tone: LogoTone) {
   if (tone === "white") return { blue: "#fff", green: "#fff" };
+  /* On Surf, Kelp is 1.6:1 and Current Blue 2.2:1 — the mark washes out. The
+     light surfaces take the deeper pair of the same hues instead. */
+  if (tone === "ink")
+    return { blue: "var(--color-blue-deep)", green: "var(--color-kelp-deep)" };
   return { blue: "var(--color-blue)", green: "var(--color-kelp)" };
 }
 
@@ -150,7 +154,12 @@ function Wordmark({ tone, stacked = false }: { tone: LogoTone; stacked?: boolean
       : tone === "white"
         ? "#fff"
         : "var(--color-kelp)";
-  const ruleColor = tone === "white" ? "#fff" : "var(--color-kelp)";
+  const ruleColor =
+    tone === "white"
+      ? "#fff"
+      : tone === "ink"
+        ? "var(--color-kelp-deep)"
+        : "var(--color-kelp)";
 
   /* Every part is display:block with its own line-height — inheriting the
      body's 1.6 would inflate the column. */
