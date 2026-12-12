@@ -10,8 +10,10 @@ image.
 | `george-standing.jpg` | Home page, founder     | 4:5  | 1200px    |
 | `george-stage.jpg`    | About page band        | 21:9 | 2000px    |
 
-The stage band only renders when `founderStage` is set, so leaving it null
-removes the section entirely rather than showing an empty frame.
+`george-stage.jpg` is **not** in place: the only stage photograph available is
+800x533, far too small to cross a desktop at 21:9. `founderStage` is therefore
+null, which removes the band entirely rather than showing a soft image. Drop in
+an original of ~2000px or wider and set the path to bring it back.
 
 ## Direction — brand board §06
 

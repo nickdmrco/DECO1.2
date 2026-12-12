@@ -283,10 +283,17 @@ export const photos: {
   founderStage: Photo | null;
 } = {
   // About page, 4:5 — the close headshot.
-  founderPortrait: null,
+  founderPortrait: {
+    src: "/images/george-portrait.jpg",
+    alt: "George De Marco, founder of DECO Ventures",
+  },
   // Home page, 4:5 — the wider standing shot.
-  founderStanding: null,
-  // About page, 21:9 band — George on stage. Optional; the band is not
-  // rendered at all while this is null.
+  founderStanding: {
+    src: "/images/george-standing.jpg",
+    alt: "George De Marco, founder of DECO Ventures",
+  },
+  // About page, 21:9 band — George on stage. Left null deliberately: the only
+  // stage photograph available is 800x533, which is far too small to cross a
+  // desktop at 21:9. Null means the band is not rendered at all.
   founderStage: null,
 };

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Timeline } from "@/components/about/Timeline";
-import { GreenRule, Parallax, Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { GreenRule, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { CtaBand } from "@/components/home/CtaBand";
@@ -85,7 +85,12 @@ export default function AboutPage() {
       <section data-ground="raised" id="george" className="py-24 lg:py-32">
         <div className="mx-auto max-w-[76rem] px-6 lg:px-8">
           <div className="grid gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-            <Parallax speed={0.05}>
+            {/* Sticky, not parallaxed: Parallax wraps its child in a transformed
+                element, which becomes the containing block for position:sticky
+                and pins it to its own box. The two intentions also fight --
+                parallax moves with the scroll, sticky stays put. For a portrait
+                beside a long bio, staying put is the one worth having. */}
+            <div>
               <div className="relative lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-deep">
                   <Photo
@@ -100,7 +105,7 @@ export default function AboutPage() {
                   className="split-bar absolute -bottom-2 left-8 right-8 rounded-full"
                 />
               </div>
-            </Parallax>
+            </div>
 
             <div>
               <Reveal>
